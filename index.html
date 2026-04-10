@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>家的灵魂测试</title>
+<style>
+:root{--c:#8B6A4E;--s:#567A62;--cr:#F5F0EB;--w:#E8DDD4;--d:#3D2C1E;--l:#C4B5A5;--m:#9A8A7A}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;background:var(--cr);color:var(--d);min-height:100vh;-webkit-font-smoothing:antialiased}
+.screen{display:none;min-height:100vh}
+.screen.active{display:flex;flex-direction:column;align-items:center}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 16px rgba(139,106,78,.08)}
+#intro{justify-content:center;padding:40px 20px}
+.intro-card{padding:48px 36px;max-width:480px;width:100%;text-align:center}
+.intro-icon{width:72px;height:72px;margin:0 auto 24px;background:var(--cr);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.intro-card h1{font-size:24px;font-weight:600;color:var(--d);margin-bottom:10px;letter-spacing:-.3px}
+.intro-card .subtitle{font-size:14px;color:var(--m);line-height:1.7;margin-bottom:32px}
+.intro-divider{width:40px;height:2px;background:var(--l);margin:0 auto 32px;border-radius:1px}
+.btn-primary{background:var(--c);color:#fff;border:none;padding:14px 44px;border-radius:40px;font-size:15px;font-weight:500;cursor:pointer;transition:background .2s,transform .15s;letter-spacing:.5px}
+.btn-primary:hover{background:#7a5a3e;transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.brand-tag{font-size:11px;color:var(--m);margin-top:24px;letter-spacing:1px}
+#test{padding:24px 16px 40px}
+.test-card{padding:24px 20px;max-width:560px;width:100%}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.progress{flex:1;height:4px;background:var(--cr);border-radius:2px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--c);width:0%;transition:width .4s ease;border-radius:2px}
+.progress-text{font-size:12px;color:var(--m);min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.question-label{font-size:11px;color:var(--s);font-weight:500;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.question-text{font-size:16px;line-height:1.7;color:var(--d);margin-bottom:24px}
+.options{display:flex;flex-direction:column;gap:10px}
+.option{background:var(--cr);border:1.5px solid transparent;border-radius:12px;padding:14px 18px;font-size:14px;color:var(--d);cursor:pointer;transition:all .2s;text-align:left;line-height:1.6;display:flex;gap:12px;align-items:flex-start}
+.option:hover{background:var(--w);border-color:var(--l)}
+.option.selected{background:var(--c);color:#fff;border-color:var(--c)}
+.option-letter{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--l);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.option.selected .option-letter{background:rgba(255,255,255,.3)}
+.option-label{flex:1}
+.hint{font-size:12px;color:var(--m);text-align:center;margin:16px 0 4px}
+.actions-bottom{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.submit-btn{background:var(--l);color:#fff;border:none;padding:12px 32px;border-radius:40px;font-size:14px;font-weight:500;cursor:not-allowed;opacity:.5;transition:all .3s}
+.submit-btn.ready{background:var(--c);cursor:pointer;opacity:1}
+.submit-btn:hover.ready{background:#7a5a3e}
+.back-btn{background:transparent;color:var(--m);border:1.5px solid var(--l);padding:12px 24px;border-radius:40px;font-size:13px;cursor:pointer}
+.back-btn:hover{background:var(--cr)}
+#result{padding:24px 16px 40px}
+.result-card{padding:28px 20px;max-width:560px;width:100%}
+.result-top{display:flex;gap:20px;align-items:flex-start;margin-bottom:24px}
+.poster-box{flex-shrink:0;width:120px;height:160px;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(139,106,78,.15)}
+.poster-box img{width:100%;height:100%;object-fit:cover}
+.poster-label{font-size:10px;color:var(--m);text-align:center;margin-top:8px}
+.type-box{flex:1;min-width:0}
+.type-kicker{font-size:11px;color:var(--s);font-weight:500;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.type-name{font-size:22px;font-weight:700;color:var(--d);margin-bottom:8px;line-height:1.3;letter-spacing:-.3px}
+.type-sub{font-size:13px;color:var(--m);margin-bottom:12px;line-height:1.5}
+.match-badge{display:inline-block;background:var(--cr);color:var(--c);font-size:12px;padding:4px 12px;border-radius:20px;font-weight:500}
+.wood-unlock{background:var(--cr);border-radius:12px;padding:16px;margin-bottom:20px;border-left:3px solid var(--s)}
+.wood-unlock-title{font-size:11px;color:var(--s);font-weight:500;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.wood-unlock-name{font-size:17px;color:var(--c);font-weight:600;margin-bottom:4px}
+.wood-unlock-desc{font-size:13px;color:var(--m);line-height:1.65}
+hr{border:none;border-top:1px solid var(--w);margin:20px 0}
+.result-section{margin-bottom:20px}
+.result-section h3{font-size:12px;color:var(--m);font-weight:500;letter-spacing:.5px;margin-bottom:10px;text-transform:uppercase}
+.result-section p{font-size:14px;color:var(--d);line-height:1.75}
+.result-section ul{list-style:none;padding:0}
+.result-section ul li{font-size:13px;color:var(--d);padding:7px 0;border-bottom:1px solid var(--cr);display:flex;gap:8px;line-height:1.5}
+.result-section ul li::before{content:"—";color:var(--l);flex-shrink:0}
+.fun-note{font-size:11px;color:var(--m);text-align:center;margin-top:16px;padding:12px;background:var(--cr);border-radius:8px;line-height:1.7}
+.fun-note .brand{color:var(--c);font-weight:500}
+.result-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.brand-header{width:100%;padding:16px 20px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--m);font-size:12px;letter-spacing:1px}
+.brand-header::before,.brand-header::after{content:"";width:24px;height:1px;background:var(--l)}
+@media(max-width:480px){#intro,#test,#result{padding:16px 12px 32px}
+.intro-card,.test-card,.result-card{padding:32px 20px;border-radius:12px}
+.intro-card h1{font-size:22px}
+.question-text{font-size:15px}
+.option{font-size:13px;padding:12px 14px}
+.result-top{flex-direction:column}
+.poster-box{width:100%;height:180px}
+.type-name{font-size:20px}
+}
+@media(max-width:360px){.intro-card{padding:28px 16px}
+.intro-card h1{font-size:20px}
+}
+.screen{animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="brand-header">良禽佳木</div>
+<section id="intro" class="screen active">
+<div class="intro-card card">
+<div class="intro-icon">
+<svg viewBox="0 0 36 36" fill="none"><path d="M18 32C18 32 4 22 4 13C4 8.58 7.58 5 12 5C14.76 5 17.18 6.32 18.6 8.4C20.02 6.32 22.44 5 25.2 5C29.62 5 33.2 8.58 33.2 13C33.2 22 18 32 18 32Z" fill="#8B6A4E"/><path d="M18 28C18 28 8 20.5 8 14C8 10.69 10.69 8 14 8C15.66 8 17.16 8.78 18 10.06C18.84 8.78 20.34 8 22 8C25.31 8 28 10.69 28 14C28 20.5 18 28 18 28Z" fill="#567A62" opacity=".7"/></svg>
+</div>
+<h1>你的家的灵魂是什么？</h1>
+<div class="intro-divider"></div>
+<p class="subtitle">8道题，测出你在别人眼中<br>是一个怎样的「家主人」</p>
+<button class="btn-primary" id="startBtn">开始探索</button>
+<div class="brand-tag">LIANGQIN &middot; 用天然原木成就梦想的家</div>
+</div>
+</section>
+<section id="test" class="screen">
+<div class="test-card card">
+<div class="topbar"><div class="progress"><span id="progressBar"></span></div><div class="progress-text" id="progressText">1 / 8</div></div>
+<div class="question-label" id="questionLabel">Question</div>
+<div class="question-text" id="questionText"></div>
+<div class="options" id="optionsContainer"></div>
+<div class="hint" id="testHint">选完才能进入下一题哦</div>
+<div class="actions-bottom">
+<button class="back-btn" id="backIntroBtn">返回</button>
+<button class="submit-btn" id="nextBtn">下一题</button>
+</div>
+</div>
+</section>
+<section id="result" class="screen">
+<div class="result-card card">
+<div class="result-top">
+<div class="poster-box" id="posterBox"><img id="posterImage" alt="结果图"/><div class="poster-label" id="posterCaption">家的灵魂</div></div>
+<div class="type-box">
+<div class="type-kicker">你的主类型</div>
+<div class="type-name" id="resultTypeName"></div>
+<div class="type-sub" id="resultTypeSub"></div>
+<div class="match-badge" id="matchBadge"></div>
+</div>
+</div>
+<div class="wood-unlock" id="woodUnlock">
+<div class="wood-unlock-title">解锁 &middot; 家的灵魂木头</div>
+<div class="wood-unlock-name" id="woodName"></div>
+<div class="wood-unlock-desc" id="woodDesc"></div>
+</div>
+<hr/>
+<div class="result-section"><h3>你是什么样的人</h3><p id="resultDesc"></p></div>
+<div class="result-section"><h3>别人眼中的你</h3><ul id="resultTraits"></ul></div>
+<div class="result-section"><h3>理想的家的样子</h3><p id="resultHome"></p></div>
+<div class="fun-note">本测试仅供娱乐与启发，别拿它当诊断、相亲、买房或人生判决书。<br><span class="brand">@良禽佳木</span> &middot; 用天然原木材质与人们一起成就梦想的家</div>
+<div class="result-actions">
+<button class="back-btn" id="restartBtn">重新测试</button>
+<button class="btn-primary" id="toTopBtn">回到首页</button>
+</div>
+</div>
+</section>
+<script>
+var questions=[{id:"q1",text:"朋友来你家做客，你一般怎么开场？",options:[{label:"\u201c别换了，直接进来吧，拖鞋都旧了不用管\u201d",value:"A"},{label:"\u201c你看我最近换的这个角落，怎么样？\u201d",value:"B"},{label:"\u201c随便坐，我去给你倒杯水\u201d",value:"C"},{label:"内心OS：希望他们不要乱碰我的东西\u2026",value:"D"}]},{id:"q2",text:"你最希望客人注意到你家里的哪个角落？",options:[{label:"书架——这是我花最多心思选的，每一本都是我自己喜欢的",value:"A"},{label:"阳台——我亲手布置的一小块小世界，坐在这里感觉时间都慢了",value:"B"},{label:"餐桌——我家最好看的地方，也是我家最有烟火气的地方",value:"C"},{label:"其实我希望他们注意不到某个特定的地方，整体感觉对就行",value:"D"}]},{id:"q3",text:"亲戚来你家做客，最让你不舒服的行为是？",options:[{label:"不经允许打开我的柜子翻看——我最讨厌这个",value:"A"},{label:"\u201c这也要/这也花钱？\u201d——我花钱是我的自由，谢谢",value:"B"},{label:"熊孩子乱碰我的东西，我已经在忍着不说了",value:"C"},{label:"以上都是——其实我最烦的是他们觉得我家应该喜欢他们喜欢的那种风格",value:"D"}]},{id:"q4",text:"你刷到一个陌生人家装修得很好看，你会怎么做？",options:[{label:"存图。以后参考，但不一定要一样",value:"A"},{label:"看完就走，不收藏——那是别人的家，与我无关",value:"B"},{label:"点进去看看这个人——感觉品味不错，想多了解一下",value:"C"},{label:"关掉，心里有点酸，然后更想把自家弄好",value:"D"}]},{id:"q5",text:"你会在朋友圈发家里的照片吗？",options:[{label:"偶尔发，但会精心挑选角度和光线，一张要修半小时",value:"A"},{label:"从来不发，家是很私人的，发出去感觉被审视",value:"B"},{label:"只发那个我自己知道很好的角落，发完也不期待有人懂",value:"C"},{label:"发过，但后来删了——感觉像在炫耀，没必要",value:"D"}]},{id:"q6",text:"如果让你给\u201c一个好的家\u201d下个定义，你会说什么？",options:[{label:"有生活过的痕迹，有主人真实存在过的证据",value:"A"},{label:"一眼看上去舒服，不解释，但就是知道这家人有质感",value:"B"},{label:"温馨是第一位的，住进去感觉被接纳",value:"C"},{label:"有秩序、有设计感，但不能太满，要留呼吸的空间",value:"D"}]},{id:"q7",text:"有人评价你的家\u201c还挺好看的，就是不够豪华\u201d，你的反应是？",options:[{label:"内心翻白眼——豪华不是我的追求，不解释",value:"A"},{label:"微微失落，但很快释怀——懂的人自然懂",value:"B"},{label:"默默把这个人从\u201c会邀请来家做客\u201d的名单里划掉了",value:"C"},{label:"礼貌微笑，内心想：你根本不了解我家的故事",value:"D"}]},{id:"q8",text:"你家进门第一眼，你最希望对方感受到什么？",options:[{label:"\u201c这家人是有生活的\u201d——不是样板间，是真实的空间",value:"A"},{label:"\u201c这家的主人有品味，但不高冷\u201d——刚刚好的状态",value:"B"},{label:"\u201c温馨，有生活气\u201d——家就应该是这样的",value:"C"},{label:"\u201c有点不一样，说不上来，但待着很舒服\u201d",value:"D"}]}];
+var resultTypes={"AAAA":{type:"家的外交官",sub:"你的家是一个有温度的社交主场",wood:"白橡木",woodDesc:"热情、包容、富有生命力。像红橡木一样，你的家不是一个冰冷的展示空间，而是一个有人情味的地方。每一个来你家做客的人，都能感受到被款待的温暖。",desc:"你把家定义为一个\u201c人与人相遇\u201d的地方，而不是一个\u201c展示柜\u201d。你相信好的家应该有生活的痕迹，有烟火气，有故事。你愿意分享，愿意接待，也愿意为这个空间投入心力。",traits:["热情好客，来你家的朋友都有被照顾的感觉","你的家让人感觉真实，没有距离感","你愿意为家花时间，这种投入是心甘情愿的"],home:"一张可以围坐的餐桌，几个可以促膝长谈的角落。不需要很豪华，但一定要让人感觉\u201c这个家的主人是真的在生活的\u201d。"},"BBB_":{type:"质感偏执者",sub:"少而精，是你对家的最高评价",wood:"黑胡桃木",woodDesc:"沉稳、低调、越老越值钱。像黑胡桃木一样，你对家的追求不在于多，而在于精。每一个物件进来之前都要经过你的审视，进来了就不轻易换。",desc:"你对审美有很高的标准，不轻易妥协。你宁可家里少放一样东西，也不要放一件将就的。你的家是你价值观的延伸——少而精，是你对生活的最高敬意。",traits:["对细节敏感，一眼看得出哪里不对","你的家往往第一眼不惊艳，但越待越有味道","你不喜欢家里堆太多东西，感觉堵"],home:"一个质感上乘、每件单品都经得起端详的空间。不需要解释，不需要标签，懂的人自然懂。"},"CCC_":{type:"烟火气守护者",sub:"家是做饭、吃饭、慢下来的地方",wood:"樱桃木",woodDesc:"温润、随岁月沉淀越发动人。像樱桃木一样，你的家是会变的，但这种变化不是衰老，而是成长——越住越有属于你的味道。",desc:"你觉得家最重要的是\u201c有人在\u201d。一个房子最值钱的地方不是硬装，而是生活过的痕迹——厨房里的烟火气，沙发上凹下去的印子，书架上摆歪了的书。",traits:["家的核心是\u201c人\u201d，不是\u201c物\u201d","你相信一个家的温度来自生活本身","你不太在意味觉上的豪华，舒适是第一位的"],home:"一个可以慢下来的空间。早上有一杯咖啡的时间，晚上有一顿认真做的饭，周末有在沙发上什么都不做发呆的权利。"},"DDD_":{type:"氛围感至上",sub:"家的终极奥义是感觉对",wood:"白蜡木",woodDesc:"色泽明亮，气质清新。像白蜡木一样，你的家追求的是一种整体的\u201c氛围感\u201d——不是某个单品有多好，而是整体搭配在一起，那个\u201c感觉\u201d要对。",desc:"你是那种关了灯就知道这个家是不是\u201c你的\u201d的人。你对色温、光线、材质的搭配非常敏感，一个空间让你不舒服，你立刻能说出哪里不对。",traits:["你对家的感知很细腻，靠直觉而不是分析","你更在乎整体感，不纠结单品","你喜欢家里有呼吸感，不喜欢太满"],home:"光要对，色调要舒服，空间要有呼吸。哪怕小，哪怕简单，但那个氛围必须是\u201c你的\u201d。"},"BCBD":{type:"低调实力派",sub:"不解释，懂的人自然知道这个家有料",wood:"黑胡桃木",woodDesc:"外表深沉内敛，内核讲究有品。像黑胡桃木一样，你的家不张扬，但每一个进得来、看得懂的人，都会暗暗说一句\u201c这家的主人有点东西\u201d。",desc:"你不喜欢解释自己的审美，也不在乎外行的评价。你的家不需要豪华来证明自己，它需要的是\u201c被读懂\u201d。你相信真正的好东西，从来不需要大声吆喝。",traits:["不喜欢炫耀，但不允许自己的审美被质疑","你的朋友圈不发家里，但偶尔发一张，一定是精品","你更在乎被\u201c懂\u201d而不是被\u201c看见\u201d"],home:"一个不需要解释的空间。懂的人自然会懂，不懂的人来了也不会觉得尴尬——它就是安静的、得体的、刚刚好的。"},"ACAB":{type:"家的策展人",sub:"我在策展我的生活，而不是展示我的财力",wood:"白橡木",woodDesc:"硬朗、稳重、结构感强。像白橡木一样，你的家是有\u201c结构\u201d的——不是你请了多贵的设计师，而是你清楚这个家为什么要这个样子，每一个物件为什么在那里。",desc:"你更像一个策展人，而不是一个采购员。你家的每一个角落都是你主动选择的结果，不是被装修公司安排好的，也不是跟风网红款买来的。",traits:["你的审美是主动构建的，不是被算法推荐的","你很清楚自己喜欢什么，也知道为什么喜欢","你发朋友圈家里的照片，一定是你觉得\u201c有话要说\u201d的那张"],home:"一个有叙事感的家。每一个角落都有故事，每一件单品都在说\u201c这就是我\u201d。住进来的人会感受到主人的主动选择，而不是被潮流裹挟。"},"DDDD":{type:"极简修行派",sub:"东西越少，心越静",wood:"白蜡木",woodDesc:"色泽淡雅，干净利落。像白蜡木一样，你的家追求的是一种\u201c减法\u201d的美德——少即是多，空即是满。",desc:"你把家当成一个修行的地方。东西越少，要做的决定越少，心越静。你不太在意味觉上的豪华，干净、安静、不打扰，就是你对家的最高评价。",traits:["你的家不以\u201c多\u201d为荣，而以\u201c少\u201d为贵","你享受没有东西需要整理的状态","你宁愿一个空间空着，也不愿意放一个可有可无的东西"],home:"一个可以盘腿坐下、没有杂物打扰的空间。简单、干净、留白。住在里面的人，心也会跟着静下来。"},"DBBB":{type:"佛系自洽型",sub:"家是我舒服就好，别人怎么看随便",wood:"玫瑰木",woodDesc:"性价比与踏实感的结合。像玫瑰木一样，你的家不追求最贵的，但追求最对的——适合自己的，就是最好的。",desc:"你不是那种会在朋友圈发家里照片的人，因为你觉得没必要展示。你也不太在意味觉上的豪华，你在乎的是\u201c这个东西在我家，我用着舒服\u201d。",traits:["你的家跟着你的生活节奏走，不追赶潮流","你对家的评价标准很简单：住着舒服不舒服","你不太会被\u201c别人家\u201d影响自己的判断"],home:"一个你自己知道好的空间。不需要别人认可，不需要拍照发圈，它就是你的——你住着舒服，就是最好的家。"}};
+var typeImageMap={"家的外交官":"white-oak.svg","质感偏执者":"black-walnut.svg","烟火气守护者":"cherry.svg","氛围感至上":"white-ash.svg","低调实力派":"black-walnut2.svg","家的策展人":"white-oak2.svg","极简修行派":"white-ash2.svg","佛系自洽型":"rose-wood.svg"};
+var scores={A:0,B:0,C:0,D:0};
+var currentQuestion=0;
+var answers=[];
+function showScreen(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active")});document.getElementById(id).classList.add("active")}
+document.getElementById("startBtn").addEventListener("click",function(){scores.A=scores.B=scores.C=scores.D=0;currentQuestion=0;answers=[];renderQuestion();showScreen("test")});
+document.getElementById("backIntroBtn").addEventListener("click",function(){showScreen("intro")});
+function renderQuestion(){var q=questions[currentQuestion];var pct=(currentQuestion/questions.length)*100;document.getElementById("progressBar").style.width=pct+"%";document.getElementById("progressText").textContent=(currentQuestion+1)+" / "+questions.length;document.getElementById("questionLabel").textContent="Question "+(currentQuestion+1);document.getElementById("questionText").textContent=q.text;var container=document.getElementById("optionsContainer");container.innerHTML="";var letters=["A","B","C","D"];q.options.forEach(function(opt,i){var btn=document.createElement("button");btn.className="option"+(answers[currentQuestion]===opt.value?" selected":"");btn.innerHTML='<span class="option-letter">'+letters[i]+'</span><span class="option-label">'+opt.label+"</span>";btn.addEventListener("click",function(){selectOption(opt.value)});container.appendChild(btn)});var nextBtn=document.getElementById("nextBtn");var isLast=currentQuestion===questions.length-1;nextBtn.textContent=isLast?"查看结果":"下一题";nextBtn.className="submit-btn"+(answers[currentQuestion]?" ready":"");document.getElementById("testHint").textContent=answers[currentQuestion]?(isLast?"可以查看结果了":"选好了，继续下一题"):"选完才能进入下一题哦"}
+function selectOption(value){answers[currentQuestion]=value;scores[value]++;renderQuestion()}
+document.getElementById("nextBtn").addEventListener("click",function(){if(!answers[currentQuestion])return;if(currentQuestion<questions.length-1){currentQuestion++;renderQuestion()}else{showResult()}});
+function getResult(){var key=answers.join("");if(resultTypes[key])return resultTypes[key];var sorted=Object.entries(scores).sort(function(a,b){return b[1]-a[1]});var top=sorted[0][0];for(var k in resultTypes){if(k.startsWith(top))return resultTypes[k]}return resultTypes["BBBB"]}
+function showResult(){var r=getResult();document.getElementById("resultTypeName").textContent=r.type;document.getElementById("resultTypeSub").textContent=r.sub;document.getElementById("matchBadge").textContent="\u5bb6\u7684\u7075\u9b42\uff1a"+r.wood;document.getElementById("woodName").textContent=r.wood;document.getElementById("woodDesc").textContent=r.woodDesc;document.getElementById("resultDesc").textContent=r.desc;document.getElementById("resultHome").textContent=r.home;var traitsEl=document.getElementById("resultTraits");traitsEl.innerHTML="";r.traits.forEach(function(t){var li=document.createElement("li");li.textContent=t;traitsEl.appendChild(li)});var imgFile=typeImageMap[r.type]||"red-oak.svg";document.getElementById("posterImage").src="imgs/"+imgFile;showScreen("result")}
+document.getElementById("restartBtn").addEventListener("click",function(){scores.A=scores.B=scores.C=scores.D=0;currentQuestion=0;answers=[];renderQuestion();showScreen("test")});
+document.getElementById("toTopBtn").addEventListener("click",function(){showScreen("intro")});
+</script>
+</body>
+</html>

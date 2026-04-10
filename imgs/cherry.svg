@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" style="background:#F9F6F1">
+  <g fill="none" stroke="#9B6B4A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="50" y1="25" x2="150" y2="25"/>,
+    <line x1="50" y1="25" x2="50" y2="120"/>,
+    <line x1="150" y1="25" x2="150" y2="120"/>,
+    <line x1="150" y1="25" x2="50" y2="120"/>,
+    <line x1="100" y1="25" x2="100" y2="120"/>,
+    <line x1="50" y1="72" x2="150" y2="72"/>,
+    <line x1="80" y1="25" x2="70" y2="5"/>,
+    <line x1="70" y1="5" x2="55" y2="8"/>,
+    <line x1="70" y1="5" x2="65" y2="-5"/>,
+    <line x1="120" y1="25" x2="130" y2="5"/>,
+    <line x1="130" y1="5" x2="145" y2="8"/>,
+    <line x1="40" y1="155" x2="160" y2="155"/>,
+    <line x1="40" y1="155" x2="40" y2="165"/>,
+    <line x1="160" y1="155" x2="160" y2="165"/>
+  </g>
+</svg>
